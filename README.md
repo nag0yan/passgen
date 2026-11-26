@@ -4,7 +4,7 @@ Windows向けのシンプルなパスワード生成アプリです。WPFで作�
 
 ## Windowsにインストール・更新する
 
-プロジェクトは `C:\Users\butch\passgen` にあります。Windows側にmiseをインストールし、PowerShellでプロジェクトフォルダーへ移動してください。
+Windows側にmiseをインストールし、PowerShellでプロジェクトフォルダーへ移動してください。
 
 ```powershell
 cd "$env:USERPROFILE\passgen"
