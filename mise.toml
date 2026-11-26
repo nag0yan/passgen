@@ -4,9 +4,9 @@ dotnet = "10.0.404"
 [tasks.deploy]
 description = "Publish Passgen for Windows and update the installed copy"
 run = 'echo "This task must be run from Windows." && exit 1'
-run_windows = '''
-dotnet publish Passgen.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
-if errorlevel 1 exit /b 1
-if not exist "bin\Release\net10.0-windows\win-x64\publish\Passgen.exe" exit /b 1
-copy /Y "bin\Release\net10.0-windows\win-x64\publish\Passgen.exe" "%LOCALAPPDATA%\Programs\Passgen\Passgen.exe"
-'''
+run_windows = [
+  'mise exec -- dotnet publish Passgen.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true',
+  'if not exist "bin\Release\net10.0-windows\win-x64\publish\Passgen.exe" exit /b 1',
+  'if not exist "%LOCALAPPDATA%\Programs\Passgen" mkdir "%LOCALAPPDATA%\Programs\Passgen"',
+  'copy /Y "bin\Release\net10.0-windows\win-x64\publish\Passgen.exe" "%LOCALAPPDATA%\Programs\Passgen\Passgen.exe"',
+]
